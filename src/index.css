@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  html.theme-light {
+    --accent: 16 185 129;
+    --accent-strong: 5 150 105;
+    --accent-soft: 209 250 229;
+    --accent-text: 6 78 59;
+    --page: 236 246 241;
+    --page-glow-1: 167 243 208;
+    --page-glow-2: 186 230 253;
+    --surface: 255 255 255;
+    --surface-2: 241 245 249;
+    --line: 226 232 240;
+    --ink: 15 23 42;
+    --ink-soft: 71 85 105;
+    --ink-faint: 148 163 184;
+    color-scheme: light;
+  }
+  html.theme-dark {
+    --accent: 16 185 129;
+    --accent-strong: 52 211 153;
+    --accent-soft: 6 78 59;
+    --accent-text: 167 243 208;
+    --page: 7 11 25;
+    --page-glow-1: 6 78 59;
+    --page-glow-2: 30 27 75;
+    --surface: 17 24 39;
+    --surface-2: 30 41 59;
+    --line: 38 51 74;
+    --ink: 248 250 252;
+    --ink-soft: 203 213 225;
+    --ink-faint: 100 116 139;
+    color-scheme: dark;
+  }
+  html.theme-ocean {
+    --accent: 6 182 212;
+    --accent-strong: 8 145 178;
+    --accent-soft: 207 234 244;
+    --accent-text: 8 51 68;
+    --page: 222 240 247;
+    --page-glow-1: 165 226 239;
+    --page-glow-2: 147 197 253;
+    --surface: 255 255 255;
+    --surface-2: 224 238 245;
+    --line: 194 222 234;
+    --ink: 8 47 73;
+    --ink-soft: 12 74 110;
+    --ink-faint: 90 120 145;
+    color-scheme: light;
+  }
+  html.theme-ocean-dark {
+    --accent: 34 211 238;
+    --accent-strong: 103 232 249;
+    --accent-soft: 8 51 68;
+    --accent-text: 165 243 252;
+    --page: 3 20 35;
+    --page-glow-1: 8 51 68;
+    --page-glow-2: 12 44 90;
+    --surface: 8 32 52;
+    --surface-2: 14 48 71;
+    --line: 23 66 92;
+    --ink: 240 249 255;
+    --ink-soft: 186 230 253;
+    --ink-faint: 94 140 170;
+    color-scheme: dark;
+  }
+  html.theme-sunset {
+    --accent: 249 115 22;
+    --accent-strong: 234 88 12;
+    --accent-soft: 255 237 213;
+    --accent-text: 67 20 7;
+    --page: 250 238 226;
+    --page-glow-1: 253 216 160;
+    --page-glow-2: 253 186 170;
+    --surface: 255 255 255;
+    --surface-2: 254 235 220;
+    --line: 247 208 178;
+    --ink: 67 20 7;
+    --ink-soft: 154 52 18;
+    --ink-faint: 170 120 100;
+    color-scheme: light;
+  }
+  html.theme-sunset-dark {
+    --accent: 251 146 60;
+    --accent-strong: 253 186 116;
+    --accent-soft: 69 26 3;
+    --accent-text: 254 215 170;
+    --page: 26 12 5;
+    --page-glow-1: 69 26 3;
+    --page-glow-2: 74 20 28;
+    --surface: 39 18 9;
+    --surface-2: 54 26 14;
+    --line: 76 40 21;
+    --ink: 255 247 237;
+    --ink-soft: 253 219 191;
+    --ink-faint: 180 130 100;
+    color-scheme: dark;
+  }
+  html.theme-forest {
+    --accent: 22 163 74;
+    --accent-strong: 22 101 52;
+    --accent-soft: 220 242 226;
+    --accent-text: 20 45 30;
+    --page: 231 242 228;
+    --page-glow-1: 187 230 191;
+    --page-glow-2: 220 232 178;
+    --surface: 255 255 255;
+    --surface-2: 226 240 226;
+    --line: 194 224 197;
+    --ink: 27 36 26;
+    --ink-soft: 42 84 52;
+    --ink-faint: 105 125 105;
+    color-scheme: light;
+  }
+  html.theme-forest-dark {
+    --accent: 74 222 128;
+    --accent-strong: 134 239 172;
+    --accent-soft: 20 52 33;
+    --accent-text: 187 247 208;
+    --page: 8 16 10;
+    --page-glow-1: 20 52 33;
+    --page-glow-2: 22 48 26;
+    --surface: 14 28 18;
+    --surface-2: 22 44 28;
+    --line: 34 62 40;
+    --ink: 240 253 244;
+    --ink-soft: 187 247 208;
+    --ink-faint: 100 150 115;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: rgb(var(--page));
+    background-image:
+      radial-gradient(900px 500px at 8% -10%, rgb(var(--page-glow-1) / 0.45), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgb(var(--page-glow-2) / 0.35), transparent 55%),
+      radial-gradient(700px 600px at 50% 115%, rgb(var(--page-glow-1) / 0.25), transparent 60%);
+    background-attachment: fixed;
+    color: rgb(var(--ink));
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    transition: background-color 200ms ease;
+  }
+  h1, h2, h3 {
+    line-height: 1.2;
+  }
+}

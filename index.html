@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitStreak — Activity Tracker</title>
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var t = localStorage.getItem('fitstreak.theme.v2');
+          var valid = ['light', 'dark', 'ocean', 'sunset', 'forest'];
+          if (valid.indexOf(t) !== -1) {
+            theme = t;
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (e) {}
+        var suffix = theme;
+        if (theme === 'dark') {
+          suffix = 'dark';
+        } else if (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          suffix = theme + '-dark';
+        }
+        document.documentElement.classList.add('theme-' + suffix);
+        if (suffix === 'dark' || suffix.indexOf('-dark') !== -1) document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
