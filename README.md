@@ -100,17 +100,6 @@ How to Run Locally
 
 Clone or download this repository:
 
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
+git clone https://github.com/DeclanVance/FitStreakTracker.git
 
 
-Open the project folder:
-
-If it is a static build (index.html), open index.html directly in your browser or serve it with a local static server.
-
-If it is a Vite/React source build, run:
-
-npm install
-npm run dev
-
-
-Open the app in a fresh/incognito window to test the clean zero-initial-data experience.
