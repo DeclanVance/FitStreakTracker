@@ -3,7 +3,7 @@ import { Pencil, Search, Trash2, X } from 'lucide-react';
 import { ACTIVITY_TYPES, ActivityEntry } from '@/lib/types';
 import { relativeDayLabel } from '@/lib/dates';
 import { ACTIVITY_META } from '@/lib/activities';
-import { CheeringDoodle, SparkleDoodle } from './doodles';
+import { CheeringDoodle, DottedAccent, SparkleDoodle } from './doodles';
 
 interface Props {
   entries: ActivityEntry[];
@@ -58,9 +58,10 @@ export default function HistoryList({ entries, onEdit, onDelete }: Props) {
   const visibleCount = entries.length === 0 ? 0 : filtered.length;
 
   return (
-    <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6" aria-label="History">
+    <section className="relative rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6" aria-label="History">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="text-lg font-semibold text-ink">History</h2>
+        <DottedAccent className="hidden h-5 w-14 sm:block" />
         {hasActiveFilters && (
           <button
             type="button"

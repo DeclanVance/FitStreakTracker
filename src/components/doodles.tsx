@@ -7,14 +7,25 @@ interface DoodleProps {
 
 export function SneakerDoodle({ className = 'h-12 w-12' }: DoodleProps) {
   return (
-    <svg viewBox="0 0 64 48" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 80 56" fill="none" className={className} aria-hidden="true">
+      {/* body */}
       <path
-        d="M6 36c0-2 1-8 2-11 1-3 4-4 6-2l4 4c3 3 8 5 13 5l17 1c5 0 10 3 10 6v2c0 2-1 3-3 3H10c-3 0-4-2-4-4v-4z"
+        d="M8 40c-1-6 1-14 3-18 1.5-3 5-3.5 7-1l6 7c4 4.5 10 7 17 7.5L60 37c7 .8 12 4 12 8v2c0 2.5-1.8 4-4.5 4H14c-4 0-5.3-2-6-5l0-6z"
         fill="var(--accent)"
       />
-      <path d="M8 33c8 1 20 2 30 2 8 0 15 1 20 4" stroke="white" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
-      <circle cx="50" cy="38" r="3" fill="white" opacity="0.9" />
-      <path d="M40 12l2 5m5-7l3 4m6-2l3 3" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
+      {/* sole with tread */}
+      <path d="M7 46c22 3 45 3 65 1" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" opacity="0.55" />
+      <path d="M14 50l2-3m6 4l2-3m6 4l2-3m6 4l2-3m6 4l2-3m6 3l2-3" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
+      {/* laces */}
+      <path d="M28 24l5 4m-7 4l6 4m-9 3l7 4" stroke="white" strokeWidth="2.4" strokeLinecap="round" opacity="0.95" />
+      {/* heel tab */}
+      <path d="M11 27c-2 3-3 8-3 11l6 1c0-5 1-9 3-12l-6 0z" fill="white" opacity="0.35" />
+      {/* smiley face on the side */}
+      <circle cx="52" cy="44" r="1.8" fill="var(--ink)" />
+      <circle cx="60" cy="44" r="1.8" fill="var(--ink)" />
+      <path d="M52 48c2 2.2 6 2.2 8 0" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" />
+      {/* motion sparks */}
+      <path d="M64 10l2 5m6-7l3 4m6 0l3 3" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
     </svg>
   );
 }
@@ -86,10 +97,7 @@ export function MoonDoodle({ className = 'h-12 w-12' }: DoodleProps) {
 export function TrophyDoodle({ className = 'h-14 w-14' }: DoodleProps) {
   return (
     <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M20 10h24v10c0 8-5 14-12 14s-12-6-12-14V10z"
-        fill="var(--accent)"
-      />
+      <path d="M20 10h24v10c0 8-5 14-12 14s-12-6-12-14V10z" fill="var(--accent)" />
       <path d="M20 14h-7c-1 6 2 10 8 11M44 14h7c1 6-2 10-8 11" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" />
       <path d="M28 34h8v6h-8zM22 46c0-3 4-6 10-6s10 3 10 6v2H22v-2z" fill="var(--accent)" opacity="0.85" />
       <circle cx="32" cy="18" r="3.5" fill="white" opacity="0.9" />
@@ -108,6 +116,17 @@ export function CheeringDoodle({ className = 'h-20 w-20' }: DoodleProps) {
       <path d="M24 20c-2-4-1-8 2-10M56 20c2-4 1-8-2-10" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" />
       <path d="M30 48L20 60m30-12l10 12M40 48v14" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" />
       <path d="M8 34l4 2m-6 6h5m53-8l-4 2m7 4h-5" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
+    </svg>
+  );
+}
+
+export function DottedAccent({ className = 'h-8 w-16' }: DoodleProps) {
+  return (
+    <svg viewBox="0 0 64 24" fill="none" className={className} aria-hidden="true">
+      <circle cx="6" cy="12" r="3" fill="var(--accent)" opacity="0.7" />
+      <circle cx="20" cy="12" r="2.4" fill="var(--accent)" opacity="0.5" />
+      <circle cx="32" cy="12" r="1.8" fill="var(--accent)" opacity="0.35" />
+      <circle cx="42" cy="12" r="1.2" fill="var(--accent)" opacity="0.2" />
     </svg>
   );
 }

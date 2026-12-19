@@ -3,7 +3,7 @@ import { CalendarClock, CheckCircle2, Flame, Target } from 'lucide-react';
 import { ActivityEntry } from '@/lib/types';
 import { computeAlert, computeWeekStats, WeekStats } from '@/lib/stats';
 import { ACTIVITY_META } from '@/lib/activities';
-import { CheeringDoodle, TrophyDoodle } from './doodles';
+import { CheeringDoodle, PlantDoodle, SneakerDoodle, SparkleDoodle, TrophyDoodle } from './doodles';
 
 interface Props {
   entries: ActivityEntry[];
@@ -117,7 +117,10 @@ export default function Dashboard({ entries, goal, onGoalChange }: Props) {
     alert.kind === 'inactive' ? Flame : alert.kind === 'congrats' ? CheckCircle2 : Target;
 
   return (
-    <section className="space-y-4" aria-label="Last 7 days dashboard">
+    <section className="relative space-y-4" aria-label="Last 7 days dashboard">
+      <SneakerDoodle className="anim-float pointer-events-none absolute -left-14 top-24 hidden h-14 w-20 opacity-70 xl:block" />
+      <SparkleDoodle className="anim-float-late pointer-events-none absolute -right-10 top-10 hidden h-7 w-7 opacity-70 xl:block" />
+      <PlantDoodle className="anim-float pointer-events-none absolute -right-14 bottom-40 hidden h-14 w-12 opacity-70 xl:block" />
       <div
         className={`relative flex items-start gap-3 overflow-hidden rounded-2xl border p-4 ${alertStyles}`}
         role="status"

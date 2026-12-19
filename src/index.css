@@ -169,6 +169,12 @@
   .anim-pop {
     animation: splash-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
+  .anim-float {
+    animation: anim-float 5s ease-in-out infinite;
+  }
+  .anim-float-late {
+    animation: anim-float 5s ease-in-out 1.2s infinite;
+  }
 }
 
 @keyframes splash-bounce {
@@ -183,9 +189,13 @@
   0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.4; }
   50% { transform: scale(1.15) rotate(25deg); opacity: 1; }
 }
+@keyframes anim-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-bounce, .splash-pop, .splash-sparkle, .splash-sparkle-late, .anim-pop {
+  .splash-bounce, .splash-pop, .splash-sparkle, .splash-sparkle-late, .anim-pop, .anim-float, .anim-float-late {
     animation: none !important;
   }
 }

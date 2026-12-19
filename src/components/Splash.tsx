@@ -41,20 +41,12 @@ export default function Splash() {
         <SparkleDoodle className="splash-sparkle-late absolute -right-10 top-2 h-5 w-5" />
         <SparkleDoodle className="splash-sparkle-late absolute -bottom-4 left-2 h-6 w-6" />
         <div className={window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'splash-bounce'}>
-          <SneakerDoodle className="h-24 w-24" />
+          <SneakerDoodle className="h-28 w-40" />
         </div>
       </div>
 
       <h1 className="splash-pop text-4xl font-extrabold tracking-tight text-ink">FitStreak</h1>
       <p className="max-w-xs text-sm leading-relaxed text-ink-soft">“{quote}”</p>
-
-      <button
-        type="button"
-        onClick={() => setVisible(false)}
-        className="mt-2 min-h-11 rounded-xl border border-line bg-surface px-5 text-sm font-semibold text-ink-soft transition hover:bg-surface-2"
-      >
-        Skip
-      </button>
     </div>
   );
 }

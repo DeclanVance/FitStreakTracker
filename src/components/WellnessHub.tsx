@@ -42,10 +42,10 @@ export default function WellnessHub() {
             </span>
           </span>
         </span>
-        <span className="flex shrink-0 items-center gap-2" aria-hidden="true">
-          <MoonDoodle className="hidden h-8 w-8 sm:block" />
-          <DropletDoodle className="hidden h-7 w-7 md:block" />
-          <PlantDoodle className="hidden h-8 w-8 lg:block" />
+        <span className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+          <MoonDoodle className="h-6 w-6" />
+          <DropletDoodle className="hidden h-6 w-6 xs:block sm:block" />
+          <PlantDoodle className="hidden h-6 w-6 md:block" />
         </span>
         <ChevronDown
           className={`h-5 w-5 shrink-0 text-ink-faint transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
