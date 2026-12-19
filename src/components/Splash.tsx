@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { SparkleDoodle, SneakerDoodle } from './doodles';
-import { playBounce } from '@/lib/sounds';
 
 const QUOTES = [
   'Small steps today build unstoppable energy tomorrow.',
@@ -21,20 +20,10 @@ export default function Splash() {
     const removeMs = reduced ? 400 : 2100;
     const t1 = window.setTimeout(() => setFading(true), fadeMs);
     const t2 = window.setTimeout(() => setVisible(false), removeMs);
-    // One soft boop per bounce; browsers may stay silent until a first tap — that's fine.
-    let bounceTimer: number | undefined;
-    if (!reduced) {
-      bounceTimer = window.setInterval(() => {
-        if (!fading) playBounce();
-      }, 900);
-      playBounce();
-    }
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
-      if (bounceTimer !== undefined) window.clearInterval(bounceTimer);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!visible) return null;

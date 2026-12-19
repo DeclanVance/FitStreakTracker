@@ -8,7 +8,6 @@ import ThemeToggle from '@/components/ThemeToggle';
 import Splash from '@/components/Splash';
 import { ActivityEntry, EntryValues } from '@/lib/types';
 import { createId, loadEntries, loadGoal, purgeStaleData, saveEntries, saveGoal } from '@/lib/storage';
-import { playPop } from '@/lib/sounds';
 
 export default function App() {
   const [entries, setEntries] = useState<ActivityEntry[]>(() => {
@@ -43,10 +42,7 @@ export default function App() {
 
   const handleSave = (values: EntryValues) => {
     if (editing) updateEntry(values);
-    else {
-      addEntry(values);
-      playPop();
-    }
+    else addEntry(values);
   };
 
   return (
