@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ChevronDown, Heart, LayoutGrid } from 'lucide-react';
+import { ChevronDown, Heart } from 'lucide-react';
+import { DropletDoodle, MoonDoodle, PlantDoodle, SparkleDoodle } from './doodles';
 import SleepTracker from './wellness/SleepTracker';
 import PeriodTracker from './wellness/PeriodTracker';
 import MoodCheckIn from './wellness/MoodCheckIn';
@@ -23,23 +24,28 @@ export default function WellnessHub() {
   const [tab, setTab] = useState<TabId>('sleep');
 
   return (
-    <section className="rounded-2xl border border-line bg-surface shadow-sm" aria-label="Wellness Hub">
+    <section className="relative rounded-2xl border border-line bg-surface shadow-sm" aria-label="Wellness Hub">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="flex min-h-14 w-full items-center justify-between gap-3 px-5 py-3 text-left sm:px-6"
       >
-        <span className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft">
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft">
             <Heart className="h-5 w-5 text-accent" />
           </span>
-          <span>
+          <span className="min-w-0">
             <span className="block font-semibold text-ink">Wellness Hub</span>
             <span className="block text-xs text-ink-faint">
               Sleep, period, mood, meals, yoga, and doodle tools
             </span>
           </span>
+        </span>
+        <span className="flex shrink-0 items-center gap-2" aria-hidden="true">
+          <MoonDoodle className="hidden h-8 w-8 sm:block" />
+          <DropletDoodle className="hidden h-7 w-7 md:block" />
+          <PlantDoodle className="hidden h-8 w-8 lg:block" />
         </span>
         <ChevronDown
           className={`h-5 w-5 shrink-0 text-ink-faint transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
@@ -53,7 +59,6 @@ export default function WellnessHub() {
             aria-label="Wellness tools"
             className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1"
           >
-            <LayoutGrid className="mt-2.5 hidden h-4 w-4 shrink-0 text-ink-faint sm:block" aria-hidden="true" />
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -73,6 +78,7 @@ export default function WellnessHub() {
           </div>
 
           <div role="tabpanel" className="mt-4">
+            <SparkleDoodle className="pointer-events-none absolute right-6 top-20 hidden h-5 w-5 opacity-60 lg:block" />
             {tab === 'sleep' && <SleepTracker />}
             {tab === 'period' && <PeriodTracker />}
             {tab === 'mood' && <MoodCheckIn />}

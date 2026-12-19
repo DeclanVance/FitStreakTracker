@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Pencil, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
+import { Pencil, Search, Trash2, X } from 'lucide-react';
 import { ACTIVITY_TYPES, ActivityEntry } from '@/lib/types';
 import { relativeDayLabel } from '@/lib/dates';
 import { ACTIVITY_META } from '@/lib/activities';
+import { CheeringDoodle, SparkleDoodle } from './doodles';
 
 interface Props {
   entries: ActivityEntry[];
@@ -113,15 +114,15 @@ export default function HistoryList({ entries, onEdit, onDelete }: Props) {
 
       {entries.length === 0 ? (
         <div className="mt-6 flex flex-col items-center rounded-xl bg-surface-2 px-6 py-10 text-center">
-          <SlidersHorizontal className="mb-3 h-8 w-8 text-ink-faint" />
+          <CheeringDoodle className="mb-3 h-20 w-20" />
           <p className="font-medium text-ink-soft">No activities logged yet</p>
           <p className="mt-1 text-sm text-ink-faint">
-            Log your first activity using the form above to start tracking.
+            Log your first activity using the form above — your cheering squad is ready!
           </p>
         </div>
       ) : filtered.length === 0 ? (
         <div className="mt-6 flex flex-col items-center rounded-xl bg-surface-2 px-6 py-10 text-center">
-          <Search className="mb-3 h-8 w-8 text-ink-faint" />
+          <SparkleDoodle className="mb-3 h-10 w-10" />
           <p className="font-medium text-ink-soft">No entries match your filters</p>
           <p className="mt-1 text-sm text-ink-faint">Try adjusting or resetting the filters.</p>
         </div>

@@ -5,6 +5,7 @@ import Dashboard from '@/components/Dashboard';
 import HistoryList from '@/components/HistoryList';
 import WellnessHub from '@/components/WellnessHub';
 import ThemeToggle from '@/components/ThemeToggle';
+import Splash from '@/components/Splash';
 import { ActivityEntry, EntryValues } from '@/lib/types';
 import { createId, loadEntries, loadGoal, purgeStaleData, saveEntries, saveGoal } from '@/lib/storage';
 
@@ -46,6 +47,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-page">
+      <Splash />
       <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">

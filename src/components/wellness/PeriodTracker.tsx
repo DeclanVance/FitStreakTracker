@@ -10,9 +10,8 @@ const inputClass =
 export default function PeriodTracker() {
   const [entries, setEntries] = useState<PeriodEntry[]>(() => wellnessStore.period.load());
   const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
   const [note, setNote] = useState('');
-  const [errors, setErrors] = useState<{ startDate?: string; endDate?: string }>({});
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     wellnessStore.period.save(entries);
@@ -20,27 +19,24 @@ export default function PeriodTracker() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const next: typeof errors = {};
-    if (!startDate) next.startDate = 'Start date is required.';
-    else if (startDate > todayISO()) next.startDate = 'Start date cannot be in the future.';
-    if (endDate && endDate < startDate) next.endDate = 'End date cannot be before the start date.';
-
-    if (Object.keys(next).length > 0) {
-      setErrors(next);
+    if (!startDate) {
+      setError('Period start date is required.');
       return;
     }
-    setEntries((prev) => [
-      { id: createId(), startDate, endDate: endDate || null, note: note.trim() },
-      ...prev,
-    ]);
+    if (startDate > todayISO()) {
+      setError('Start date cannot be in the future.');
+      return;
+    }
+    setEntries((prev) => [{ id: createId(), startDate, endDate: null, note: note.trim() }, ...prev]);
     setStartDate('');
-    setEndDate('');
     setNote('');
-    setErrors({});
+    setError(null);
   };
 
   const latest = entries.length > 0 ? entries[0] : null;
-  const daysSince = latest ? Math.floor((Date.now() - new Date(latest.startDate + 'T00:00:00').getTime()) / 86400000) : null;
+  const daysSince = latest
+    ? Math.floor((Date.now() - new Date(latest.startDate + 'T00:00:00').getTime()) / 86400000)
+    : null;
 
   return (
     <div className="space-y-4">
@@ -48,7 +44,7 @@ export default function PeriodTracker() {
         <div className="flex items-center gap-3 rounded-xl border border-line bg-surface-2 p-4">
           <CalendarHeart className="h-5 w-5 text-accent" />
           <p className="text-sm text-ink-soft">
-            Last recorded start: <span className="font-semibold text-ink">{latest.startDate}</span> —{' '}
+            Last start: <span className="font-semibold text-ink">{latest.startDate}</span> —{' '}
             <span className="font-bold text-ink">
               {daysSince === 0 ? 'today' : daysSince === 1 ? 'yesterday' : `${daysSince} days ago`}
             </span>
@@ -58,45 +54,37 @@ export default function PeriodTracker() {
       )}
 
       <form onSubmit={submit} className="space-y-3" noValidate>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <input
-              type="date"
-              aria-label="Cycle start date"
-              max={todayISO()}
-              value={startDate}
-              onChange={(e) => {
-                setStartDate(e.target.value);
-                setErrors((er) => ({ ...er, startDate: undefined }));
-              }}
-              className={inputClass}
-            />
-            {errors.startDate && <p className="mt-1 text-sm text-rose-500">{errors.startDate}</p>}
-          </div>
-          <div>
-            <input
-              type="date"
-              aria-label="Cycle end date (optional)"
-              max={todayISO()}
-              value={endDate}
-              onChange={(e) => {
-                setEndDate(e.target.value);
-                setErrors((er) => ({ ...er, endDate: undefined }));
-              }}
-              className={inputClass}
-            />
-            {errors.endDate && <p className="mt-1 text-sm text-rose-500">{errors.endDate}</p>}
-          </div>
+        <div>
+          <label htmlFor="period-start" className="mb-1.5 block text-sm font-medium text-ink-soft">
+            Period start date
+          </label>
+          <input
+            id="period-start"
+            type="date"
+            max={todayISO()}
+            value={startDate}
+            onChange={(e) => {
+              setStartDate(e.target.value);
+              setError(null);
+            }}
+            className={inputClass}
+          />
+          {error && <p className="mt-1 text-sm text-rose-500">{error}</p>}
         </div>
-        <input
-          type="text"
-          aria-label="Note (optional)"
-          placeholder="Note (optional) — e.g. light, cramps"
-          maxLength={300}
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          className={inputClass}
-        />
+        <div>
+          <label htmlFor="period-note" className="mb-1.5 block text-sm font-medium text-ink-soft">
+            Note (optional)
+          </label>
+          <input
+            id="period-note"
+            type="text"
+            placeholder="e.g. light, cramps"
+            maxLength={300}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            className={inputClass}
+          />
+        </div>
         <button
           type="submit"
           className="min-h-11 w-full rounded-xl bg-accent px-5 text-sm font-semibold text-accent-text transition hover:bg-accent-strong sm:w-auto"
@@ -114,10 +102,7 @@ export default function PeriodTracker() {
           {entries.map((entry) => (
             <li key={entry.id} className="flex items-start justify-between gap-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-ink">
-                  Start: {entry.startDate}
-                  {entry.endDate && <span className="ml-2 font-normal text-ink-faint">End: {entry.endDate}</span>}
-                </p>
+                <p className="text-sm font-semibold text-ink">Start: {entry.startDate}</p>
                 {entry.note && <p className="mt-0.5 text-sm text-ink-soft">{entry.note}</p>}
               </div>
               <button

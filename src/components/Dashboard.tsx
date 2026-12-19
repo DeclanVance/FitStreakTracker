@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { CalendarClock, CheckCircle2, Flame, Target, TrendingUp } from 'lucide-react';
+import { CalendarClock, CheckCircle2, Flame, Target } from 'lucide-react';
 import { ActivityEntry } from '@/lib/types';
 import { computeAlert, computeWeekStats, WeekStats } from '@/lib/stats';
 import { ACTIVITY_META } from '@/lib/activities';
+import { CheeringDoodle, TrophyDoodle } from './doodles';
 
 interface Props {
   entries: ActivityEntry[];
@@ -30,7 +31,7 @@ function DonutChart({ stats }: { stats: WeekStats }) {
   if (data.length === 0) {
     return (
       <div className="flex h-44 flex-col items-center justify-center rounded-xl bg-surface-2 text-center text-sm text-ink-faint">
-        <TrendingUp className="mb-2 h-8 w-8 text-ink-faint" />
+        <CheeringDoodle className="mb-2 h-16 w-16" />
         No activity in the last 7 days yet.
       </div>
     );
@@ -118,12 +119,16 @@ export default function Dashboard({ entries, goal, onGoalChange }: Props) {
   return (
     <section className="space-y-4" aria-label="Last 7 days dashboard">
       <div
-        className={`flex items-start gap-3 rounded-2xl border p-4 ${alertStyles}`}
+        className={`relative flex items-start gap-3 overflow-hidden rounded-2xl border p-4 ${alertStyles}`}
         role="status"
         aria-live="polite"
       >
-        <AlertIcon className="mt-0.5 h-5 w-5 shrink-0" />
-        <p className="text-sm font-medium leading-relaxed">{alert.message}</p>
+        {alert.kind === 'congrats' ? (
+          <TrophyDoodle className="anim-pop h-12 w-12 shrink-0" />
+        ) : (
+          <AlertIcon className="mt-0.5 h-5 w-5 shrink-0" />
+        )}
+        <p className="self-center text-sm font-medium leading-relaxed">{alert.message}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
